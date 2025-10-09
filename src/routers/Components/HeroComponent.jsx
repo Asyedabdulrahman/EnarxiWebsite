@@ -1,26 +1,69 @@
-import heroVideo from "../../assets/Videos/heroVideo.mp4";
-
 const HeroComponent = () => {
+  const handleExploreClick = () => {
+    const productSection = document.getElementById('product-development-section');
+    if (productSection) {
+      productSection.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  };
+
   return (
-    <section className="w-full h-[calc(100vh-64px)] bg-gradient-to-b from-[#DEF4FF] to-white flex flex-col items-center justify-center text-center px-4">
-      <p className="font-noto font-medium leading-[100%] tracking-[0.78px] text-[#1840A7] text-center capitalize text-2xl sm:text-3xl md:text-3xl lg:4xl mb-4 mt-6">
-        Don't Just Dream It, Build It
-      </p>
+    <section className="hero-arc-section">
+      {/* Grid Background */}
+      <div className="hero-grid-background"></div>
+      
+      {/* Animated Dots */}
+      <div className="hero-floating-dots">
+        <div className="dot dot-1"></div>
+        <div className="dot dot-2"></div>
+        <div className="dot dot-3"></div>
+        <div className="dot dot-4"></div>
+        <div className="dot dot-5"></div>
+      </div>
 
-      <h1 className="[font-weight:600] text-[#0A1524] max-w-3xl text-lg sm:text-xl md:text-[34px] font-poppins capitalize mb-6">
-        Your imagination knows nobounds. Let's make something amazing together!
-      </h1>
+      {/* Content */}
+      <div className="hero-arc-content">
+        {/* Small Badge */}
+        <div className="hero-badge">
+          <span>BUILD PRODUCTS FOR EVERYONE</span>
+          <svg 
+            className="ml-2 w-4 h-4" 
+            fill="none" 
+            stroke="currentColor" 
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
 
-      {/* 🛠️ MODIFIED VIDEO CONTAINER AND VIDEO ELEMENT 🛠️ */}
-      <div className="w-64 h-52  mt-6 md:w-1/4 md:h-auto">
-        {/* Video element is perfect and responsive */}
-        <video
-          src={heroVideo}
-          autoPlay
-          loop
-          muted
-          className="w-full h-full object-cover"
-        />
+        {/* Main Heading */}
+        <h1 className="hero-arc-title">
+          Enarxi is a new way of
+          <br />
+          <span className="hero-arc-title-gradient">creating software</span>
+        </h1>
+
+        {/* Subtitle */}
+        <p className="hero-arc-subtitle">
+          Beautifully designed, privacy-focused, and packed with features.
+          <br />
+          We care about your experience, not your data.
+        </p>
+
+        {/* CTA Button */}
+        <button className="hero-arc-button" onClick={handleExploreClick}>
+          Explore
+          <svg 
+            className="ml-2 w-5 h-5" 
+            fill="none" 
+            stroke="currentColor" 
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
       </div>
     </section>
   );

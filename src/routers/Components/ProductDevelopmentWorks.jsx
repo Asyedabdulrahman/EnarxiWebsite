@@ -214,6 +214,7 @@ const ProductDevelopmentWorks = () => {
     <>
       {/* Desktop Section */}
       <section
+        id="product-development-section"
         ref={desktopContainerRef}
         className="hidden 2xl:block w-full relative bg-white"
       >
@@ -260,7 +261,7 @@ const ProductDevelopmentWorks = () => {
       </section>
 
       {/* Mobile Section */}
-      <section className="block 2xl:hidden w-full bg-gradient-to-b from-white to-gray-50 py-8 px-4">
+      <section id="product-development-section" className="block 2xl:hidden w-full bg-gradient-to-b from-white to-gray-50 py-8 px-4">
         <h1 ref={mobileHeadingRef} className="text-2xl font-bold font-oswald text-center mb-12 text-gray-800">
           How Product Development Works?
         </h1>
