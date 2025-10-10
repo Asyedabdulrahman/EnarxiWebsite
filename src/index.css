@@ -329,6 +329,16 @@
   font-weight: 500;
 }
 
+/* Apply gradient to animated characters within the gradient span */
+.hero-arc-title-gradient .animated-char {
+  background: linear-gradient(135deg, #09B8DC 0%, #06B6D4 50%, #0EA5E9 100%);
+  padding-bottom: 6px;
+  /* Increased padding to prevent clipping */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* Subtitle */
 .hero-arc-subtitle {
   font-family: 'Poppins', sans-serif;
@@ -337,7 +347,9 @@
   line-height: 1.6;
   color: #64748b;
   margin-bottom: 2.5rem;
+  display: block;
   max-width: 650px;
+  margin: 1rem 0;
 }
 
 /* CTA Button */
@@ -381,24 +393,217 @@
   box-shadow: 0 8px 30px rgba(9, 184, 220, 0.3);
 }
 
-/* Responsive Adjustments */
-@media (max-width: 768px) {
+
+/*
+ * 1. Define the blur-in keyframe animation
+*/
+@keyframes blurFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+/*
+ * 2. Style the individual characters
+*/
+/* .animated-char {
+  display: inline-block;
+  opacity: 0;
+  animation-name: blurFadeIn;
+  animation-duration: 0.5s;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding-bottom: 4px;
+} */
+
+.animated-char {
+  display: inline-block;
+  white-space: pre;
+  word-break: break-word;
+  overflow: visible;
+  vertical-align: baseline;
+  transform: translateZ(0);
+}
+
+/*
+ * 3. Rotating text transitions - Fixed layout shift
+*/
+/* .rotating-text-container {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  line-height: 1;
+  height: 0.8em;
+
+  width: auto;
+min-width: 8ch;
+
+}
+
+.rotating-text {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  transition: opacity 0.5s ease-in-out;
+} */
+
+.rotating-text-container {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  min-width: 8ch;
+  /* prevents width jump */
+  height: 1em;
+  overflow: hidden;
+}
+
+.rotating-text {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+/* Smooth vanish */
+.rotating-text.fade-out {
+  opacity: 0;
+  filter: blur(4px);
+}
+
+/* Smooth appear */
+.rotating-text.fade-in {
+  opacity: 1;
+  filter: blur(0);
+}
+
+
+
+.rotating-text.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rotating-text.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Extra Large Desktops (1920px and above) */
+@media (min-width: 1920px) {
   .hero-arc-section {
-    height: 100vh;
-    padding: 3rem 1rem;
+    padding: 4rem 2rem;
+  }
+
+  .hero-arc-title {
+    font-size: 5.5rem;
+  }
+
+  .hero-arc-subtitle {
+    font-size: 1.5rem;
+    max-width: 800px;
+  }
+
+  .rotating-text-container {
+    min-width: 350px;
+  }
+}
+
+/* Large Desktops (1440px - 1919px) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .hero-arc-title {
+    font-size: 5rem;
+  }
+
+  .hero-arc-subtitle {
+    font-size: 1.35rem;
+    max-width: 750px;
+  }
+
+  .rotating-text-container {
+    min-width: 320px;
+  }
+}
+
+/* Standard Desktops (1024px - 1439px) */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .hero-arc-title {
+    font-size: 4rem;
+  }
+
+  .hero-arc-subtitle {
+    font-size: 1.2rem;
+    max-width: 700px;
+  }
+
+  .rotating-text-container {
+    min-width: 280px;
+  }
+}
+
+/* Tablets Landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-arc-section {
+    padding: 3rem 2rem;
+  }
+
+  .hero-arc-title {
+    font-size: 3.5rem;
+  }
+
+  .hero-arc-subtitle {
+    font-size: 1.1rem;
+    max-width: 600px;
+  }
+
+  .hero-badge {
+    font-size: 0.7rem;
+  }
+
+  .rotating-text-container {
+    min-width: 240px;
+  }
+}
+
+/* Tablets Portrait & Large Phones (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-arc-section {
+    height: auto;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-arc-content {
+    padding: 1rem;
+    text-align: center;
   }
 
   .hero-badge {
     font-size: 0.65rem;
-    padding: 0.4rem 1rem;
+    padding: 0.4rem 0.8rem;
   }
 
   .hero-arc-title {
     font-size: 2.5rem;
+    line-height: 1.3;
   }
 
   .hero-arc-subtitle {
-    font-size: 1rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 100%;
   }
 
   .hero-arc-button {
@@ -406,7 +611,65 @@
     font-size: 0.9rem;
   }
 
+  .rotating-text-container {
+    min-width: 200px;
+  }
+}
+
+/* Mobile Devices (max-width: 480px) */
+@media (max-width: 480px) {
+  .hero-arc-section {
+    height: auto;
+    min-height: 100vh;
+    padding: 2.5rem 1rem;
+  }
+
+  .hero-arc-content {
+    padding: 0.5rem;
+    text-align: center;
+  }
+
+  .hero-badge {
+    font-size: 0.9rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .hero-arc-title {
+    font-size: 2.6rem;
+    line-height: 1.25;
+  }
+
+  /* .hero-arc-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 0 0.5rem;
+  } */
+
+  .hero-arc-subtitle {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+    word-break: break-word;
+    hyphens: auto;
+    line-height: 1.5;
+    /* padding: 0 1rem; */
+  }
+
+  .hero-arc-button {
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+  }
+
   .hero-grid-background {
-    background-size: 48px 48px;
+    background-size: 35px 35px;
+  }
+
+  .hero-floating-dots .dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .rotating-text-container {
+    min-width: 160px;
   }
 }
